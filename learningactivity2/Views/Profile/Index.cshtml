@@ -1,0 +1,55 @@
+@model IEnumerable<Course>
+
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<div class="container page-content body-text">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <h1 class="text-center shadow-text mb-4">Student Profile</h1>
+
+    <div class="row g-4">
+        <div class="col-12 col-md-4">
+            <div class="card shadow-sm text-center h-100">
+                <img src="~/img/myimage.jpeg" class="card-img-top" alt="Profile photo" />
+                <div class="card-body">
+                    <h2 class="h5 card-title">Ibrahim Afolabi</h2>
+                    <p class="text-muted mb-1">Logged in as: <strong>@ViewBag.Username</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h5 card-title">Student Details</h2>
+                    <p class="mb-1"><strong>Program:</strong> Software Development Diploma</p>
+                    <p class="mb-1"><strong>School:</strong> Bow Valley College</p>
+                    <p class="mb-0"><strong>Location:</strong> Calgary, Alberta</p>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 card-title">My Courses</h2>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var course in Model)
+                        {
+                            <li class="list-group-item">
+                                <strong>@course.CourseCode</strong> - @course.CourseName
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
